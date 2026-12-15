@@ -1,0 +1,13 @@
+(0,0) dDdDddDdDDddD -1
+(0,1) DDdpDPDpddPdd -1
+(0,2) ddDpDPDpDPPdd +1
+(1,0) DDdPDpDPddpdd -1
+(1,1) dDDdDPPDpddpP +1
+(1,2) dPDdDdPPpPppP -1
+(1,3) dpDdDdppPPPPp -1
+(1,4) dDDdDppDPddPp +1
+(2,0) ddDPDpDPDppdd +1
+(2,1) dpDdDdppppppP -1
+(2,2) dDddDPPDddPDD +1
+(2,3) dDddDppDddpDD +1
+(2,4) dPDdDdPPPpPPp -1

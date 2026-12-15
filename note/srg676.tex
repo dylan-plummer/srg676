@@ -1,0 +1,222 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A negative regular symmetric Hadamard matrix of order 676},pdfauthor={Dylan Plummer}}
+\usepackage{xcolor}
+\usepackage{tikz}
+% Okabe--Ito colors
+\definecolor{pA}{HTML}{0072B2}\definecolor{pB}{HTML}{E69F00}\definecolor{pC}{HTML}{009E73}\definecolor{pF}{HTML}{D55E00}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{^{\mathsf T}}
+\DeclareMathOperator{\srg}{srg}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\RSHCD}{RSHCD}
+
+\title[$\RSHCD(676,-)$]{A negative regular symmetric Hadamard matrix of order $676$}
+\author{Dylan Plummer}
+\date{14 December 2026}
+
+\subjclass[2020]{05B20, 05E30}
+\keywords{regular symmetric Hadamard matrix, strongly regular graph, conference matrix, signed tournament}
+
+\begin{document}
+
+\begin{abstract}
+We construct a symmetric Hadamard matrix of order $676$ with diagonal $+1$ and row sum $-26$, an $\RSHCD(676,-)$, whose existence was open. It gives strongly regular graphs with parameters $(676,324,154,156)$ and $(676,351,182,182)$. The construction is a block construction of Wallis--Whiteman type over the conference matrix of order $26$. Its core on $\F_5^2$ is split along three pairs of directions, each piece carries its own signed tournament of order $13$, and in this larger family we find a $\pm1$ eigenvector that switches the row sum from $26$ to $-26$. Varying one tournament gives at least $128$ pairwise nonisomorphic graphs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A symmetric Hadamard matrix with diagonal $+1$ and constant row sum has order $4u^2$ and row sum $2\varepsilon u$ with $\varepsilon=\pm1$; it is an $\RSHCD(4u^2,\varepsilon)$. If $R$ is an $\RSHCD(4u^2,-)$, then $\tfrac12(J+R)-I$ is a strongly regular graph with parameters $(4u^2,2u^2-u-1,u^2-u-2,u^2-u)$, and $\tfrac12(J-R)$ one with parameters $(4u^2,2u^2+u,u^2+u,u^2+u)$, the incidence matrix of a symmetric design with a polarity without absolute points~\cite{GS70,BH12}. In its range $u\le18$, Brouwer's table~\cite{BrTab} lists $\RSHCD(4u^2,-)$ as open exactly for $u=7,11,13,15,17$; the case $u=7$ was settled in~\cite{P196}.
+
+\begin{theorem}\label{thm:main}
+There is an $\RSHCD(676,-)$. Consequently there are strongly regular graphs with parameters $(676,324,154,156)$ and $(676,351,182,182)$, and at least $128$ pairwise nonisomorphic ones with parameters $(676,324,154,156)$ (computed, Remark~\ref{rem:family}).
+\end{theorem}
+
+Wallis and Whiteman~\cite{WW72} gave block constructions of Hadamard matrices with constant diagonal from conference matrices; the matrix $H$ of Section~\ref{sec:H} is of this type, over the conference matrix of order $26$, and has positive type. Its core $W$ on $L=\F_5^2$ is the sum of three pieces $E_1,E_2,E_3$ supported on pairs of directions (Figure~\ref{fig:dirs}), and each piece is tensored with its own signed tournament $C_i$ of order $13$. The pieces act on mutually orthogonal subspaces, so the tournaments do not interact in $H^2$, and in this larger family we find a $\pm1$ eigenvector of $H$ for $-26$ (Section~\ref{sec:sign}). Switching by it gives the negative type.
+
+\section{The matrix \texorpdfstring{$H$}{H}}\label{sec:H}
+
+On $L=\F_5^2$ take the pairs of linear forms
+\[
+(\ell_1^+,\ell_1^-)=(u,v),\qquad (\ell_2^+,\ell_2^-)=(u+v,u-v),\qquad (\ell_3^+,\ell_3^-)=(u+2v,u-2v).
+\]
+Their six kernels are the six lines through $0$, so every nonzero difference lies in exactly one of them. With the Iverson bracket $[\cdot]$ put $E_i(z,w)=[\ell_i^+(z-w)=0]-[\ell_i^-(z-w)=0]$ and $W=E_1+E_2+E_3$. Then $W$ is symmetric with zero diagonal and entries $\pm1$ off it, and $W^2=25I-J$: the matrix $([\ell(z-w)=0])_{z,w}$ is $5$ times the orthogonal projection onto the functions of $\ell$, so $E_i=5(\Pi_i^+-\Pi_i^-)$, where $\Pi_i^\pm$ is the projection onto the zero-mean functions of $\ell_i^\pm$; these six projections are mutually orthogonal and sum to $I-\tfrac1{25}J$ (see the proof of Lemma~\ref{lem:H}). So $W$ is the core of a symmetric conference matrix of order $26$.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_dirs.tikz}
+\caption{The three pairs of directions on $\F_5^2$, with coordinates $u,v\in\{-2,\dots,2\}$. In panel $i$ the filled points are the kernel of $\ell_i^+$ and the open points the kernel of $\ell_i^-$, joined to $0$ (black); gray points belong to the other pairs. The six kernels meet only in $0$, so their nonzero points partition the $24$ nonzero points, and $E_i(z,w)$ is $+1$ or $-1$ when $z-w$ is a filled or an open point of panel $i$.}
+\label{fig:dirs}
+\end{figure}
+
+Read \texttt{.}, \texttt{1}, \texttt{+}, \texttt{-} as $0,1,2,-2$ in the following $13\times13$ matrices $C_1,C_2,C_3$ (left to right).
+\begin{center}
+\begin{minipage}{0.77\linewidth}
+\small
+\begin{verbatim}
+  1-+..-.+..+-.    1.-+.+.-+..-.    1.+--...-.+.+
+  .1.-+-+-+....    +1.-...++-..-    +1..+.-+-...-
+  .-1++.....-+-    .+1.--+-..+..    .+1..+.-.+--.
+  +..1-.+--+...    ..+1.+-.--+..    .-+1....+.+--
+  +...1+--.-+..    +-.-1..-...++    ..-+1.--..+.+
+  ..+-.1-..+-.+    .+..-1-..+-+.    --.-+1...+.+.
+  +.-...1+.--.+    -+..+.1..--.+    +.--.+1.+-...
+  ..-..+.1++.--    ...-.++1-+.-.    -..+.++1--...
+  -.+.-++.1-...    ..+.+--.1+.-.    ..+.+-..1--.+
+  ---......1+++    -.-.+....1++-    +-.+-....1-+.
+  .+.-...+-.1+-    --..-..++.1.+    .+...-+-..1+-
+  .+.+---.+..1.    .-++..+...-1-    -+..-.-++..1.
+  -+.++...-..-1    +.-+.-.+-...1    ..-..-++.+.-1
+\end{verbatim}
+\end{minipage}
+\end{center}
+Each $C=C_i$ has diagonal $1$, exactly one of $C_{jk},C_{kj}$ is nonzero for $j\ne k$, and
+\begin{equation}\label{eq:C}
+C\one=C\tr\one=\one,\qquad CC\tr=C\tr C=27I-2J .
+\end{equation}
+So $C=I+2N$, and by~\eqref{eq:C} the nonzero entries of $N$ form a regular tournament of out-degree $6$ in which every vertex has three positive and three negative out-arcs and in-arcs. Up to simultaneous permutation of rows and columns ($C'=PCP\tr$), $C_1$ and $C_2$ are equal and $C_3$ is different; their automorphism groups have orders $1$, $1$ and $3$ (computed).
+
+We index vectors and matrices of order $676$ by $\{\infty\}\cup L\cup([13]\times L)\cup([13]\times L)$, with $L$ in the order $5u+v$ and $[13]\times L$ in the copy-major order of the Kronecker products below.
+
+Put $M=\sum_iC_i\otimes E_i$, $S=\tfrac12(M+M\tr)$, $T=\tfrac12(M-M\tr)$, $K=J_{13}\otimes I_{25}$, $B=I_{13}\otimes(I_{25}+J_{25})$, $G=B-K$ and $F_\pm=\one_{13}\tr\otimes(W\pm I_{25})$, and with $f=\one_{25}\tr$, $g=\one_{325}\tr$ let
+\begin{equation}\label{eq:H}
+H=\begin{pmatrix}
+1&f&g&-g\\
+f\tr&J_{25}&F_-&F_+\\
+g\tr&F_-\tr&K+S&G-T\\
+-g\tr&F_+\tr&G+T&K-S
+\end{pmatrix}.
+\end{equation}
+
+\begin{lemma}\label{lem:H}
+$H$ is a symmetric $\pm1$ matrix of order $676$ with diagonal $+1$, $H\one=26\one$ and $H^2=676I$.
+\end{lemma}
+
+\begin{proof}
+The first two block rows are $\pm1$ because $W\pm I$ is. In the last two block rows, for equal points of $L$ the entries come from $K$ and $G$; for different points in the same copy, $K=0$, $G=1$, $T=0$ and $S$ gives $W$, so the blocks $K\pm S$ give $\pm W$ and $G\pm T$ give $1$; for different points in different copies, $K=G=0$ and one directed entry $\pm2$ of some $C_i$ gives $\pm1$ in both $S$ and $T$. So $H$ is a $\pm1$ matrix, and it is symmetric with diagonal $+1$.
+
+Write vectors as $(a,x,P+D,P-D)$ with $x$ a function on $L$ and $P,D$ thirteen such functions, and let a bar denote the sum over the thirteen copies. Then $H$ maps this vector to $(a',x',P'+D',P'-D')$ with
+\[
+\begin{aligned}
+a'&=a+\one\tr x+2\one\tr\bar D, & P'&=\one\otimes Wx+BP+MD,\\
+x'&=a\one+Jx+2W\bar P-2\bar D, & D'&=\one\otimes(a\one-x)+M\tr P+(2K-B)D,
+\end{aligned}
+\]
+Taking $a=1$, $x=\one$, $P=\one$ and $D=0$, and using $W\one=0$, gives $H\one=26\one$. Decompose the functions on $L$ into the constants and the six spaces of zero-mean functions of a single form; distinct forms in the list are coordinates on $L$, so these spaces are orthogonal, and their dimensions add to $1+6\cdot4=25$. On the space of $\ell_i^\pm$ the matrix $E_i$ acts as the scalar $\rho$, with $\rho=5$ for $\ell_i^+$ and $\rho=-5$ for $\ell_i^-$, the other $E_j$ vanish, so $W$ acts as $\rho$, and $J$ acts as $0$. On the constants, with $x=\xi\one$, $P=p\otimes\one$, $D=h\otimes\one$ and $t=\one\tr h$, the map is
+\[
+a'=a+25\xi+50t,\quad \xi'=a+25\xi-2t,\quad t'=13(a-\xi),\quad p'=26p,\quad h'=(a-\xi+2t)\one-26h,
+\]
+whose square is $676$ times the identity. A single-form space is invariant: fix a function $\varphi$ in it and write $x=\xi\varphi$, $P=p\otimes\varphi$, $D=h\otimes\varphi$ with $\xi\in\mathbb R$ and $p,h\in\mathbb R^{13}$; then $a'=0$, the bar is the sum of the $13$ entries, and with $C=C_i$
+\begin{equation}\label{eq:dir}
+\xi'=2\rho\bar p-2\bar h,\qquad p'=\rho\xi\one+p+\rho Ch,\qquad h'=-\xi\one+\rho C\tr p+2\bar h\one-h.
+\end{equation}
+Substitution gives $\xi''=676\xi$, $p''=(I+25CC\tr+50J)p$ and $h''=(I+25C\tr C+50J)h$, which equal $676p$ and $676h$ by~\eqref{eq:C}. No products of different $C_i$ occur.
+\end{proof}
+
+\section{The sign vector}\label{sec:sign}
+
+In~\eqref{eq:dir} any $p$ together with $h=-\tfrac{\rho}{25}C\tr p$ and $\xi=2\bar h$ gives an eigenvector for $-26$: since $C\one=\one$ we have $\bar h=-\tfrac{\rho}{25}\bar p$ and $\rho\xi=-2\bar p$, so by~\eqref{eq:C} $p'=-2\bar p\one+p-(27p-2\bar p\one)=-26p$, $h'=\tfrac{26\rho}{25}C\tr p=-26h$ and $\xi'=\tfrac{52\rho}{25}\bar p=-26\xi$. (These eigenvectors, $6\cdot4\cdot13=312$ dimensions, and a $13$-dimensional constant part fill the eigenspace of $-26$, of dimension $325$.) Use the following vectors in $\mathbb Z^{13}$, written as rows.
+\begin{center}
+\begin{minipage}{0.75\linewidth}
+\small
+\begin{verbatim}
+  r1    0   0   0   2   0  -2   0   2   0  -1  -2   0   0
+  r2    0   0   0   0   0   2   2   0  -1   0   1  -1   1
+  r3    0  -2   0   0   0   0  -2  -2   0   0   0   0   0
+  s1    0   0   0   0   0   0   0   0   0   1   0   0   0
+  s2    0   0   0   0   0   0   0   0   1   0   1   1  -1
+  s3    0   0   0   0   0   0   0   0   0   0   0   0   0
+  delta -17 9   7 -15  23  -9   9   7  -3 -11  -5  -5  -3
+\end{verbatim}
+\end{minipage}
+\end{center}
+Here \texttt{delta} is the vector $\delta$. Let $U_i$ be the even $\mathbb Q^{13}$-valued functions on $\F_5$ with $U_i(0)=-2r_i$, $U_i(\pm1)=\tfrac12(r_i+5s_i)$ and $U_i(\pm2)=\tfrac12(r_i-5s_i)$, write $U_i^\pm(z)=U_i(\ell_i^\pm(z))$, and put
+\[
+P(z)=\tfrac15\sum_i\bigl(U_i^+(z)-U_i^-(z)\bigr),\quad D(z)=\tfrac1{25}\Bigl(\delta-\sum_iC_i\tr\bigl(U_i^+(z)+U_i^-(z)\bigr)\Bigr),\quad x(z)=1+2\bar D(z),
+\]
+and $e=(1,x,P+D,P-D)$.
+
+\begin{lemma}\label{lem:e}
+$He=-26e$, and every entry of $e$ is $\pm1$.
+\end{lemma}
+
+\begin{proof}
+Each $U_i$ has mean zero. Its contribution through $\ell_i^+$ has the form above with $\rho=5$ and $p=U_i^+/5$, and its contribution through $\ell_i^-$ has $\rho=-5$ and $p=-U_i^-/5$; in both cases the $D$-part is $-C_i\tr U_i^\pm/25=-\tfrac{\rho}{25}C_i\tr p$, and the $x$-part is twice its sum. On the constants $a=1$, $p=0$, $h=\delta/25$, $t=\one\tr\delta/25=-13/25$ and $\xi=1+2t=-1/25$, which satisfy the constant equations with eigenvalue $-26$. That every entry is $\pm1$ is a finite evaluation. Since $P(z)$ and $D(z)$ depend only on $\pm z$, it suffices to list $13$ classes; in each, every coordinate has exactly one of $P_j,D_j$ equal to $\pm1$ and the other $0$, and $x(z)=\pm1$. In the following table (with $z\in\F_5^2$ written in coordinates $0,\dots,4$) the letters \texttt{P}, \texttt{p}, \texttt{D}, \texttt{d} in position $j$ mean $(P_j,D_j)=(1,0),(-1,0),(0,1),(0,-1)$, and the last column is $x(z)$.
+\begin{center}
+\begin{minipage}{0.45\linewidth}
+\small
+\begin{verbatim}
+(0,0) dDdDddDdDDddD -1
+(0,1) DDdpDPDpddPdd -1
+(0,2) ddDpDPDpDPPdd +1
+(1,0) DDdPDpDPddpdd -1
+(1,1) dDDdDPPDpddpP +1
+(1,2) dPDdDdPPpPppP -1
+(1,3) dpDdDdppPPPPp -1
+(1,4) dDDdDppDPddPp +1
+(2,0) ddDPDpDPDppdd +1
+(2,1) dpDdDdppppppP -1
+(2,2) dDddDPPDddPDD +1
+(2,3) dDddDppDddpDD +1
+(2,4) dPDdDdPPPpPPp -1
+\end{verbatim}
+\end{minipage}
+\end{center}
+(\texttt{verify/rebuild.py} recomputes $e$ from the data on this page and checks it against the table.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $R=\diag(e)H\diag(e)$. By Lemmas~\ref{lem:H} and~\ref{lem:e}, $R$ is a symmetric Hadamard matrix with diagonal $+1$ and $R\one=-26\one$, an $\RSHCD(676,-)$. So $A=\tfrac12(J+R)-I$ satisfies $A\one=324\one$ and $A^2=168I-2A+156J$, which is an $\srg(676,324,154,156)$, and its complement $\tfrac12(J-R)$ has square $169I+182J$. For the lower bound see Remark~\ref{rem:family}.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[A family]\label{rem:family}
+Since $s_3=0$, the function $U_3$ lies in the span of $r_3$, so any $C$ with diagonal $1$, exactly one of $C_{jk},C_{kj}$ equal to $\pm2$ and the other $0$ for $j\ne k$, \eqref{eq:C} and $C\tr r_3=C_3\tr r_3$ can replace $C_3$ without changing $e$. Different choices give different labeled graphs: $e$ and $A$ determine $H$, hence $M$, and since $E_1,E_2,E_3$ have disjoint supports, $M$ determines $C_3$. Simultaneous row and column permutations of a catalog of $26$ pairwise nonisomorphic signed tournaments satisfying~\eqref{eq:C} (\texttt{data/catalogue.txt}, assembled during the search and not claimed to be complete) give $92{,}016$ distinct admissible matrices $C$ (computed). For $C_3$ and $127$ of them chosen at random (seed $676$), the sorted lists of the numbers of $K_4$ through each vertex are pairwise different (computed), so these $128$ graphs are pairwise nonisomorphic.
+\end{remark}
+
+\begin{remark}[Properties]
+Negating both coordinates in each of the $27$ copies of $L$ preserves every $E_i$, and $e$ is even because the $U_i$ are, so this map is an automorphism of $A$; it fixes $28$ vertices. By computation $|\Aut A|=2$, the graph has $101{,}454{,}676$ copies of $K_4$, and the number of $K_4$ through a vertex takes $247$ distinct values. The complement $\tfrac12(J-R)$ is the incidence matrix of a symmetric $2$-$(676,351,182)$ design with a polarity without absolute points.
+\end{remark}
+
+\begin{remark}[Other orders]
+The remaining open cases $u=11,15,17$ need $\RSHCD(484,-)$, $\RSHCD(900,-)$ and $\RSHCD(1156,-)$. The construction above needs a conference core indexed by $\F_q^2$, so $2u-1=q^2$; in the range of the table this holds only for $u=5$ and $u=13$, while $2u-1=21,29,33$ for $u=11,15,17$. For $u=11$ and $u=17$ there is not even a conference matrix of order $2u$, since $21$ and $33$ are not sums of two squares~\cite{vLS66}. Moreover, the analog of~\eqref{eq:C} for signed tournaments of order $u$, $CC\tr=(2u+1)I-2J$ with $C\one=\one$ and diagonal $1$, forces $(u-1)/2$ nonzero entries off the diagonal in each row, equally many $+2$ and $-2$, so $u\equiv1\pmod4$. These cases need a different decomposition of the core.
+\end{remark}
+
+\section*{Data and verification}
+The repository \url{https://github.com/dylan-plummer/srg676}, archived at \url{https://doi.org/10.5281/zenodo.25217120}, contains $R$, both graphs and the $128$ examples in graph6 format, the original programs (\texttt{construct/}: certificate, construction, family, an audit with a $K_4$-profile checker, and the search replay), and independent scripts (\texttt{verify/}) that rebuild $H$, $e$, $R$ and both graphs from the verbatim blocks of this note and compare them with the files entry for entry, check the displayed formulas of Sections~\ref{sec:H} and~\ref{sec:sign} numerically, check the stated structure of $C_1,C_2,C_3$, and recompute $|\Aut A|$, the $K_4$ counts and the profiles of the $128$ examples. Software: Python with NumPy~\cite{NumPy}, NetworkX~\cite{HSS08} (VF2 for the tournaments), igraph~\cite{CN06} (bliss~\cite{JK07}).
+
+\section*{Use of AI}
+The construction (the split of the core along three pairs of directions, the signed tournaments, the sign vector and the family of Remark~\ref{rem:family}) was found by GPT~6.3 Astra (OpenAI). The independent audit, the figures and a first draft of this text were produced with Claude Opus~5.5 (Anthropic). The author has verified every proof and every computational claim.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BH12} A.~E.~Brouwer and W.~H.~Haemers, \emph{Spectra of Graphs}, Springer, New York, 2012.
+\bibitem{BrTab} A.~E.~Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, accessed 14 December 2026.
+\bibitem{CN06} G.~Cs\'ardi and T.~Nepusz, The igraph software package for complex network research, \emph{InterJournal Complex Systems} 1695 (2006).
+\bibitem{GS70} J.-M.~Goethals and J.~J.~Seidel, Strongly regular graphs derived from combinatorial designs, \emph{Canad. J. Math.} 22 (1970) 597--614.
+\bibitem{HSS08} A.~A.~Hagberg, D.~A.~Schult and P.~J.~Swart, Exploring network structure, dynamics, and function using NetworkX, in \emph{Proc.\ 7th Python in Science Conference (SciPy 2008)}, 2008, 11--15.
+\bibitem{NumPy} C.~R.~Harris et al., Array programming with NumPy, \emph{Nature} 585 (2020) 357--362.
+\bibitem{JK07} T.~Junttila and P.~Kaski, Engineering an efficient canonical labeling tool for large and sparse graphs, in \emph{Proc. ALENEX 2007}, SIAM, 2007, 135--149.
+\bibitem{P196} D.~Plummer, A negative regular symmetric Hadamard matrix of order $196$ and an equiangular tight frame of $876$ vectors, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25167340}.
+\bibitem{vLS66} J.~H.~van Lint and J.~J.~Seidel, Equilateral point sets in elliptic geometry, \emph{Indag. Math.} 28 (1966) 335--348.
+\bibitem{WW72} J.~Wallis and A.~L.~Whiteman, Some classes of Hadamard matrices with constant diagonal, \emph{Bull. Austral. Math. Soc.} 7 (1972) 233--249.
+\end{thebibliography}
+
+\end{document}

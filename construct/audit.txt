@@ -1,0 +1,7 @@
+(676, 324, 154, 156) pair counts {(0, 156): 118638, (1, 154): 109512}
+(676, 351, 182, 182) pair counts {(1, 182): 118638, (0, 182): 109512}
+Direct evaluation agrees with all 228826 upper triangular entries including the diagonal
+K4 total 101454676 and distinct vertex counts 247
+Vertex 2 has orbit size two and trivial stabilizer by color refinement. Aut has order two.
+SHA256 52954a3c0650d37429672aa7508d538595a711c39f867e1626ccbc236521761e
+SHA256 d498f21b7bfcbc139f5ec023d54357eacb56ee772eab99ac8f9a7a2fd99f6abf

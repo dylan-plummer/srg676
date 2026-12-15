@@ -1,0 +1,2 @@
+Distinct compatible third matrices 92016
+Wrote 128 sample graphs, starting with the primary graph

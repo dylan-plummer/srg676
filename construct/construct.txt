@@ -1,0 +1,4 @@
+Symmetric Hadamard matrix of order 676 with diagonal +1
+Initial row sum +26, switched row sum -26
+srg676_324_154_156.g6 passed
+srg676_351_182_182.g6 passed
